@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1a2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lena &amp; Tim">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-UIdJ424g.svg">
+  <title>Demo-Spiel „Lena &amp; Tim“ · deinvideospiel.de</title>
+  <meta name="description" content="Spielt das Demo „Lena &amp; Tim“: ein kurzes Pixel-Jump-'n'-Run über ein ausgedachtes Paar, direkt im Browser. So sieht ein persönliches Videospiel als Geschenk aus.">
+  <link rel="canonical" href="https://deinvideospiel.de/demo/">
+  <!-- Critical styles, inline so nothing unstyled (or white) ever shows while the
+       stylesheet, font and game script are still downloading. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #1d1a2b; overflow: hidden; }
+    #controls, #rotate, #install, noscript { display: none; }
+    #preload {
+      position: fixed; inset: 0; z-index: 30; background: #1d1a2b; color: #fff8ec;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      font: 600 15px/1.5 -apple-system, system-ui, sans-serif; text-align: center;
+      -webkit-user-select: none; user-select: none;
+    }
+    #preload svg { width: 56px; height: 50px; animation: pl-beat 0.9s ease-in-out infinite; }
+    #preload .bar { width: 180px; height: 10px; border: 2px solid #fff8ec; padding: 2px; overflow: hidden; }
+    #preload .bar i { display: block; width: 40%; height: 100%; background: #e8314f; animation: pl-slide 1.2s ease-in-out infinite alternate; }
+    #preload .slow, #preload .retry { opacity: 0; color: #a59fc2; font-size: 13px; }
+    #preload .slow { animation: pl-show 0.5s 8s forwards; }
+    #preload .retry { animation: pl-show 0.5s 30s forwards; color: #ffd27a; text-decoration: underline; }
+    @keyframes pl-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    @keyframes pl-slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+    @keyframes pl-show { to { opacity: 1; } }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DmVv5w80.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DhQdNC6J.css">
+</head>
+<body>
+  <!-- Instant loader (pure HTML/CSS, no fonts or scripts needed). Removed by the game once it starts. -->
+  <div id="preload" role="status">
+    <svg viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#e8314f" d="M1 0h3v1H1zM6 0h3v1H6zM0 1h10v4H0zM1 5h8v1H1zM2 6h6v1H2zM3 7h4v1H3zM4 8h2v1H4z"/>
+      <path fill="#ff9db0" d="M1 1h2v1H1zM1 2h1v1H1z"/>
+    </svg>
+    <div class="bar"><i></i></div>
+    <div>Lädt…</div>
+    <div class="slow">Langsame Verbindung, gleich geschafft ♥</div>
+    <a class="retry" href="./" onclick="location.reload(); return false;">Tippen, um es nochmal zu versuchen</a>
+  </div>
+  <div id="game"></div>
+
+  <!-- On-screen touch controls (shown only on touch devices during gameplay) -->
+  <div id="controls" aria-hidden="true">
+    <div id="pad-left">
+      <div class="btn" data-key="left"><span>◀</span></div>
+      <div class="btn" data-key="right"><span>▶</span></div>
+    </div>
+    <div id="pad-right">
+      <div class="btn small" data-key="action"><span>✦</span></div>
+      <div class="btn big" data-key="jump"><span>▲</span></div>
+    </div>
+  </div>
+
+  <!-- Portrait warning -->
+  <div id="rotate">
+    <div class="phone"><div class="screen">♥</div></div>
+    <p>Bitte das Handy quer halten</p>
+  </div>
+
+  <noscript>Zum Spielen bitte JavaScript einschalten.</noscript>
+</body>
+</html>
